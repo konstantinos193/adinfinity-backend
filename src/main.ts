@@ -41,4 +41,4 @@ async function bootstrap() {
   console.log(`📖 Swagger docs at http://${host}:${port}/api/docs`);
   if (process.send) process.send('ready');
 }
-bootstrap();
+void bootstrap();

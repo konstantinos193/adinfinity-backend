@@ -3,11 +3,17 @@
 #
 #   docker compose -f docker-compose.dev.yml up -d
 #
-# No `name:` on purpose: the project name stays the folder name, so the existing
-# adinfinity-backend_adifinity_pgdata volume keeps being picked up.
+# No `name:` on purpose: the project name stays the folder name.
+#
+# Postgres 19 cannot open the old 16 data directory, and since 18 the image keeps
+# its data under /var/lib/postgresql/<major>/docker, so the volume is mounted one
+# level up. It is a new volume (adifinity_pgdata19); the old 16 volume
+# (adinfinity-backend_adifinity_pgdata) is left untouched. To carry data over,
+# dump from a temporary 16 container on the old volume and restore into this one,
+# or just run `pnpm exec prisma db push && pnpm seed` against the empty database.
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: adifinity_db
     restart: unless-stopped
     environment:
@@ -17,7 +23,7 @@ services:
     ports:
       - '5432:5432'
     volumes:
-      - adifinity_pgdata:/var/lib/postgresql/data
+      - adifinity_pgdata19:/var/lib/postgresql
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U adifinity -d invitations']
       interval: 5s
@@ -25,4 +31,4 @@ services:
       retries: 5
 
 volumes:
-  adifinity_pgdata:
+  adifinity_pgdata19:

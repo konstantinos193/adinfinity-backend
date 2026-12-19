@@ -1,6 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { ContactRole, EventCategory } from '@prisma/client';
-import { DietaryType } from './dto/create-rsvp.dto';
+import {
+  ContactRole,
+  DietaryType as PrismaDietaryType,
+  EventCategory,
+} from '@prisma/client';
 import { EmailService } from '../email/email.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateRsvpDto } from './dto/create-rsvp.dto';
@@ -43,7 +46,7 @@ export class RsvpService {
       adultCount: dto.adultCount ?? 1,
       hasChildren: dto.hasChildren ?? false,
       childCount: dto.childCount ?? 0,
-      dietary: (dto.dietary as any) ?? 'NONE',
+      dietary: (dto.dietary as PrismaDietaryType | undefined) ?? 'NONE',
       hasAllergy: dto.hasAllergy ?? false,
       allergyNote: dto.allergyNote ?? null,
       message: dto.message ?? null,

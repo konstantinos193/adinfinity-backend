@@ -43,7 +43,7 @@ export class CreateLeadDto {
   eventDate?: string;
 
   @ApiProperty({ enum: INVITATION_TYPES })
-  @IsIn(INVITATION_TYPES as unknown as string[])
+  @IsIn(INVITATION_TYPES)
   invitationType: RequestedInvitationType;
 
   @ApiPropertyOptional()

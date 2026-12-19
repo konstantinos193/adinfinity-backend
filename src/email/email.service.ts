@@ -88,7 +88,7 @@ export class EmailService {
       }
     } catch (err) {
       this.logger.error(
-        `Failed to send RSVP email for ${opts.guestName} to ${opts.coupleEmail}: ${err}`,
+        `Failed to send RSVP email for ${opts.guestName} to ${opts.coupleEmail}: ${String(err)}`,
       );
     }
   }
@@ -116,7 +116,7 @@ export class EmailService {
         html,
       });
     } catch (err) {
-      this.logger.error(`Failed to send lead email: ${err}`);
+      this.logger.error(`Failed to send lead email: ${String(err)}`);
       throw err;
     }
   }

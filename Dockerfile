@@ -6,9 +6,9 @@
 # Debian rather than alpine: the Prisma schema engine that `prisma db push`
 # needs is a native binary linked against glibc/openssl, and the musl build
 # has been the source of enough "engine not found" surprises to not be worth it.
-FROM node:22-bookworm-slim AS base
+FROM node:26-trixie-slim AS base
 WORKDIR /app
-RUN npm install -g pnpm@11
+RUN npm install -g pnpm@12.30.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 
@@ -33,7 +33,7 @@ COPY src ./src
 RUN pnpm run build
 
 
-FROM node:22-bookworm-slim AS production
+FROM node:26-trixie-slim AS production
 WORKDIR /app
 ENV NODE_ENV=production
 

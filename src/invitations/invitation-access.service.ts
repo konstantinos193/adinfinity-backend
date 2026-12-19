@@ -101,7 +101,10 @@ export class InvitationAccessService {
     });
     if (!inv) throw new NotFoundException(`Invitation "${slug}" not found`);
 
-    if (inv.accessMode === AccessMode.PIN && !this.isUnlocked(slug, authorization)) {
+    if (
+      inv.accessMode === AccessMode.PIN &&
+      !this.isUnlocked(slug, authorization)
+    ) {
       throw new HttpException(
         'Απαιτείται κωδικός πρόσκλησης.',
         HttpStatus.UNAUTHORIZED,

@@ -163,14 +163,14 @@ export class CreateInvitationDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @Transform(({ value }) => (Array.isArray(value) ? value : []))
+  @Transform(({ value }) => (Array.isArray(value) ? (value as unknown[]) : []))
   coverImages?: string[];
 
   @ApiPropertyOptional({ type: [String] })
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  @Transform(({ value }) => (Array.isArray(value) ? value : []))
+  @Transform(({ value }) => (Array.isArray(value) ? (value as unknown[]) : []))
   galleryImages?: string[];
 
   @ApiPropertyOptional()
