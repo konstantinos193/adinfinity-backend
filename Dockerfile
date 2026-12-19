@@ -45,11 +45,16 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=prod-deps /app/node_modules ./node_modules
+# Owned by node: `prisma db push` (run by deploy.sh from this image) writes
+# into the Prisma engines folder.
+COPY --chown=node:node --from=prod-deps /app/node_modules ./node_modules
 COPY package.json prisma.config.js ./
 COPY prisma ./prisma
 COPY --from=builder /app/dist ./dist
 
 EXPOSE 3001
+
+# Not root (audit 19/12/2026). The app writes nothing under /app.
+USER node
 
 CMD ["node", "dist/main.js"]
